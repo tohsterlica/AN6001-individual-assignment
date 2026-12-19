@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Retail Review Sentiment</title>
+</head>
+<body>
+    <main>
+        <h1>Retail Review Sentiment</h1>
+
+        <form method="post">
+            <label for="review">Enter a product review</label><br>
+            <textarea id="review" name="review" rows="6" cols="50"
+                      required>{{ review }}</textarea><br>
+            <button type="submit">Classify review</button>
+        </form>
+
+        {% if sentiment %}
+            <p><strong>Predicted sentiment:</strong> {{ sentiment }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+    </main>
+</body>
+</html>
